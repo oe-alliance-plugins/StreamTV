@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-07-23 15:20+0200\n"
+"POT-Creation-Date: 2026-05-19 16:47+0200\n"
 "PO-Revision-Date: 2018-07-31 10:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,17 +18,22 @@ msgstr ""
 "X-Generator: Poedit 2.1.1\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: ../plugin.py:129
 msgid "No"
 msgstr "Non"
 
+#: ../plugin.py:130
 msgid "Stop playing this stream?"
 msgstr "Arrêter de jouer ce flux ?"
 
+#: ../plugin.py:426
 msgid "StreamTVPlayer"
 msgstr ""
 
+#: ../plugin.py:422
 msgid "This plugin need internet connection. Please plug in ethernet cable and try again!"
 msgstr "Ce plugin nécessite une connexion internet. Veuillez brancher le câble Ethernet et réessayer !"
 
+#: ../plugin.py:129
 msgid "Yes"
 msgstr "Oui"

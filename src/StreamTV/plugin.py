@@ -20,6 +20,8 @@ from Components.ServiceEventTracker import ServiceEventTracker
 
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
+from . import _  # for localized messages
+
 PLUGIN_PATH = resolveFilename(SCOPE_PLUGINS, "Extensions/StreamTV")
 
 

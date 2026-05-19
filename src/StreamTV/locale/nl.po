@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: StreamTV\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-07-30 19:14+0200\n"
+"POT-Creation-Date: 2026-05-19 16:47+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Rob van der Does <RobvanderDoes@Gmail.com>\n"
 "Language-Team: openATV\n"
@@ -16,17 +16,22 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-SearchPath-0: .\n"
 
+#: ../plugin.py:129
 msgid "No"
 msgstr "Nee"
 
+#: ../plugin.py:130
 msgid "Stop playing this stream?"
 msgstr "Stoppen met afspelen van deze stream?"
 
+#: ../plugin.py:426
 msgid "StreamTVPlayer"
 msgstr "StreamTVPlayer"
 
+#: ../plugin.py:422
 msgid "This plugin need internet connection. Please plug in ethernet cable and try again!"
 msgstr "Deze plugin heeft een internetverbinding nodig. Sluit de ethernetkabel aan en probeer het opnieuw!"
 
+#: ../plugin.py:129
 msgid "Yes"
 msgstr "Ja"
