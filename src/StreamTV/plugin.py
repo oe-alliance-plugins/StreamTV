@@ -249,7 +249,7 @@ class StreamTVList(Screen):
 		self.streamMenuList.l.setFont(1, gFont('Regular', 18))
 		self.streamMenuList.l.setItemHeight(37)
 		self['streamlist'] = self.streamMenuList
-		self.streamMenuList.setList(map(streamListEntry, self.streamList))
+		self.streamMenuList.setList([streamListEntry(x) for x in self.streamList])
 
 		self.onLayoutFinish.append(self.layoutFinished)
 
@@ -259,6 +259,9 @@ class StreamTVList(Screen):
 		self.playerStoped = False
 		self.serviceDoCommand = None
 
+		self.streamPlayerTimer = eTimer()
+		self.streamPlayerTimer.timeout.get().append(self.doStreamAction)
+		self.streamInfo = None
 		self.keyLocked = False
 
 	def layoutFinished(self):
@@ -295,6 +298,10 @@ class StreamTVList(Screen):
 	def keyOK(self):
 		if self.keyLocked:
 			return
+		current = self["streamlist"].getCurrent()
+		if not current:
+			return
+		self.streamInfo = current[0][1]
 		self.keyLocked = True
 		self.rtmpConsole = None
 		self.beforeService = None
@@ -302,9 +309,8 @@ class StreamTVList(Screen):
 		self.playerStoped = False
 		self.serviceDoCommand = None
 
-		streamInfo = self["streamlist"].getCurrent()[0][1]
-		uriInfo = streamInfo.get('uri')
-		typeInfo = streamInfo.get('type').split(':')
+		uriInfo = self.streamInfo.get('uri')
+		typeInfo = self.streamInfo.get('type').split(':')
 
 		protocol = typeInfo[0]
 		url = uriInfo.get('URL')
@@ -320,9 +326,11 @@ class StreamTVList(Screen):
 			self.doStreamAction(url, serviceType, bufferSize)
 
 	def doStreamAction(self, url=None, serviceType='4097', bufferSize=None):
+		streamInfo = self.streamInfo
+		if not streamInfo:
+			return
 		if url is None:
 			url = '/tmp/stream.avi'
-			self.streamPlayerTimer.stop()
 			# if os.path.exists(url):
 			# os.unlink(url)
 		try:
@@ -338,7 +346,6 @@ class StreamTVList(Screen):
 		# if bufferSize is not None:
 		# service.setData(2, bufferSize*1024)
 
-		streamInfo = self["streamlist"].getCurrent()[0][1]
 		uriInfo = streamInfo.get('uri')
 		self.beforeService = self.session.nav.getCurrentlyPlayingServiceReference()
 		self.currentService = self.session.openWithCallback(self.cbFinishedStream,
@@ -369,10 +376,8 @@ class StreamTVList(Screen):
 
 	def cbDataAvail(self, data):
 		print(data)
-		if str(data) == 'Connected...':
-			self.streamPlayerTimer = eTimer()
-			self.streamPlayerTimer.timeout.get().append(self.doStreamAction)
-			self.streamPlayerTimer.start(1000)
+		if self.streamInfo and str(data) == 'Connected...':
+			self.streamPlayerTimer.start(1000, True)
 
 	def cbFinishedStream(self):
 		self.doConsoleStop()
@@ -380,6 +385,8 @@ class StreamTVList(Screen):
 		print('player done!!')
 
 	def doConsoleStop(self):
+		self.streamPlayerTimer.stop()
+		self.streamInfo = None
 		self.keyLocked = False
 		if self.rtmpConsole is not None:
 			self.rtmpConsole.sendCtrlC()
